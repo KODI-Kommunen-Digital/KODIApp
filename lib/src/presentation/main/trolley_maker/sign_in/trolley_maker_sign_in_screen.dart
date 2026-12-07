@@ -6,11 +6,14 @@ import 'package:heidi/src/presentation/main/trolley_maker/sign_in/cubit/trolley_
 import 'package:heidi/src/presentation/main/trolley_maker/sign_in/cubit/trolley_maker_signin_state.dart';
 import 'package:heidi/src/presentation/widget/app_button.dart';
 import 'package:heidi/src/presentation/widget/app_text_input.dart';
+import 'package:heidi/src/presentation/widget/custom_webview.dart';
 import 'package:heidi/src/utils/common.dart';
-import 'package:heidi/src/utils/configs/routes.dart';
 import 'package:heidi/src/utils/translate.dart';
 import 'package:heidi/src/utils/validate.dart';
 // import 'package:url_launcher/url_launcher.dart';
+
+const String _trolleyMakerSignUpUrl =
+    'https://mycity.cards/register?region=troisdorf%20stadt';
 
 class TrolleyMakerSigninScreen extends StatefulWidget {
   const TrolleyMakerSigninScreen({super.key});
@@ -256,8 +259,13 @@ class _SignInLoadedState extends State<SignInLoaded> {
   //       mode: LaunchMode.inAppWebView);
   // }
 
+  // Sign up for trolley maker is handled entirely on the website, so open the
+  // registration page in the in-app web view instead of the native form.
   void _signUp() {
-    Navigator.pushNamed(context, Routes.trolleyMakerSignUp);
+    CustomWebViewScreen.showAsBottomSheet(
+      context: context,
+      url: _trolleyMakerSignUpUrl,
+    );
   }
 
   void _login() async {
